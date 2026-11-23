@@ -1,0 +1,24 @@
+Visual Class Library f:\aplics\vfp9\sgl\classes\frclass.vcx has the following errors:
+    Form SPLASH - Undefined
+
+Visual Class Library f:\aplics\vfp9\sgl\classes\controls.vcx has the following errors:
+    Menu PAINEL - Undefined
+
+Visual Class Library f:\aplics\vfp9\sgl\classes\reposito.vcx has the following errors:
+    Proc./Func. VALIDAR_BASEDATOS - Undefined
+    Unknown DECRYPT - Undefined
+    Unknown ENCRYPT - Undefined
+
+Form f:\aplics\vfp9\sgf\forms\fdesconto.scx has the following errors:
+    Unknown F_CABE - Undefined
+
+Form f:\aplics\vfp9\sgf\forms\fmenosven.scx has the following errors:
+    Report RMENOSVEN - Undefined
+
+Form f:\aplics\vfp9\sgf\forms\forcamen.scx has the following errors:
+    Unknown F_CABE - Undefined
+    Form FSENHA - Undefined
+
+Form f:\aplics\vfp9\sgf\forms\fvendas.scx has the following errors:
+    Unknown F_CABE - Undefined
+

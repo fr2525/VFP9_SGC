@@ -1,0 +1,82 @@
+Principal
+    Arquivos
+        Farmacias
+        Empresas
+        Conveniados
+        Clientes
+        Fornecedores        
+        Balconistas 
+        Grupos
+        Produtos
+        Tipos de Movimentação   
+        Tipos de Venda
+    Movimentações
+        Vendas
+        Cancelar Vendas
+        Fechamento de Clientes
+        Entradas por Compra
+        Cancelar Entradas
+        Cotação
+        Outras Movimentações
+        Lançamento de Despesas
+        Convenios a Receber
+        Contas a Pagar
+            Manutenção
+            Baixas
+        Fechamento de Convenios
+        Vendas a Conveniados
+        Apagar Movim.Conveniados
+    Consultas
+        Preços
+        Produtos abaixo do Minimo
+        Produtos com estoque zero
+        Movimentações de Clientes
+        Movimentações de Conveniados
+        Caixa do dia
+        Contas a Pagar por Vencimento
+        Contas a Pagar por data da compra
+        Contas a Pagar por fornecedor
+        Contas Pagas
+    Relatórios
+        Etiquetas de Produtos
+        Etiquetas de Data
+        Prods.abaixo do minimo  
+            Geral
+            Por grupo   
+        Prods.com estoque zero
+        Produtos emPromoção
+        Lista de Preços
+        Posição Física
+        Rel. para Inventário
+        Vendas
+            Geral
+            Por Produto
+            Bonificados
+        Movimentações do Período
+        Movimentações por Produto
+        Produtos mais Vendidos
+        Produtos menos vendidos
+        Lista de Devedores
+        Carta de Cobrança
+        Relat.Compras
+        Cheques
+            Por emissão
+            Por Vencto.
+    Utilitários
+        Reindexação
+        Inventário
+        Reajuste
+           Individual
+           Laboratorio
+           Simpro
+           Por Grupo 
+        Promoções   
+        Exporta Conveniados 
+        Importa Conveniados
+        Código de Barras
+        Altera Troco
+        Ativa/Desativa Produtos
+        Altera Grupo
+        Acerta Contas
+        Cod.Distribuidor
+   Saida

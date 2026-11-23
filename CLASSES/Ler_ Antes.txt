@@ -1,0 +1,7 @@
+Neste arquivo há algumas funções que eu uso, entre elas a chamada "cstCad", feita para criar Cursores Adapters de modo on-line, ou seja, chamando a função de dentro do Form ou de outro lugar em tempo de execução.
+Abra a biblioteca e dê uma olhada na classe "cstCad" começando pelo primeiro método que deve ser chamado, o mtdCriaObjeto(...)
+Algumas, talvez muitas coisas não são necessárias.., mas não tive muito tempo para filtrar o código fonte.
+
+Abraços
+
+Itamar Nunes

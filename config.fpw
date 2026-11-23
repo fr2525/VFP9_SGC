@@ -1,0 +1,3 @@
+DEFAULT = "d:\aplics\vfp8.0\SGF"
+PATH = "d:\aplics\vfp8.0\SGF;d:\aplics\vfp8.0\SGF\classes;d:\aplics\vfp8.0\SGF\dados;d:\aplics\vfp8.0\SGF\forms;d:\aplics\vfp8.0\SGF\menus;d:\aplics\vfp8.0\SGF\prgs;d:\aplics\vfp8.0\SGF\rpts
+command = do "d:\aplics\vfp8.0\SGF\carrega.prg"
