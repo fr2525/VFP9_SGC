@@ -13,7 +13,7 @@ DECLARE INTEGER sqlite3_column_int IN sqlite3.dll INTEGER nStmtHandle, INTEGER i
 DECLARE STRING  sqlite3_column_text IN sqlite3.dll INTEGER nStmtHandle, INTEGER iCol
 DECLARE STRING  sqlite3_errmsg IN sqlite3.dll INTEGER nDbHandle
 
-LOCAL lnDb, lcErro, lcSql, lnStmt, lnId, lcNome
+public lnDb, lcErro, lcSql, lnStmt, lnId, lcNome
 
 lnDb = 0
 lcErro = ""

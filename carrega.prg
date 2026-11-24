@@ -56,12 +56,12 @@ gcConnString = "Provider=vfpoledb;Data Source=" + SYS(5) + CURDIR()+ "dados\dbsg
 *{ Abertura da base de dados }*
 
 *lcdatabase = goconfig.pdatabasepath + 'Dbsgc.dbc'
-
+lcdatabase =  SYS(5) + CURDIR()+ "dados\dbsgc.dbc"
 *!*	lcdatabase = SYS(5) + SYS(2003) +"\Dados\" +  'dbsgc.dbc'
 *!*	*SET DEFA TO &goconfig.pdatabasepath
 *!*	*OPEN DATABASE Dbsgl.mdb SHARED 
-*!*	OPEN DATABASE (lcdatabase)
-*!*	*SET DATABASE TO (lcdatabase)
+OPEN DATABASE (lcdatabase)
+SET DATABASE TO (lcdatabase)
 
 SET DATE BRITI
 SET CENTURY ON

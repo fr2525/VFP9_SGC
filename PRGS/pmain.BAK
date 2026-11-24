@@ -105,13 +105,14 @@ PUBLIC gMensa2
 PUBLIC gDemo
 PUBLIC gnConexao
 
-PUBLIC gcConnString
+*PUBLIC gcConnString
 *-- Declarando variáveis globais
-RELEASE gnConnect
-PUBLIC  gnConnect
+*RELEASE gnConnect
+*PUBLIC  gnConnect
 gnConnect = 0 && esta variável serve para guardar o número de conexão com o banco
 
-gcConnString = "Provider=vfpoledb;Data Source=" + SYS(5) + SYS(2003) + "\dados\dbsgc.dbc;Collating Sequence=machine;"
+*gcConnString = "Provider=vfpoledb;Data Source=" + SYS(5) + SYS(2003) + "\dados\dbsgc.dbc;Collating Sequence=machine;"
+*gnConexao = SQLStringConnect(gcConnString)
 
 gOperador = "Master"
 gDemo = .F.
@@ -180,65 +181,15 @@ CLOSE DATABASES
 
 SET CLASSLIB TO SYS(5) + SYS(2003) + "\classes\reposito" ADDITIVE
 
-*: Establecemos los path con la creación del objeto configuración:*
-goconfig = CREATEOBJECT('configura')
-IF .not. gdesenv
-   goConfig.lcini = GETENV("windir") + "\" + "SGC.INI"
-ELSE
-   goConfig.lcini = "sgc.INI"
-endif   
-goconfig.acha_db()
-
-*{ Abertura da base de dados }*
-
-*gcdatabase = goconfig.pdatabasepath + 'Dbsgc.mdb'
-
-*lcdatabase = gcdatabase
-
-lcdatabase = SYS(5) + SYS(2003) +"sgc\Dados\" +  'dbsgc.dbc'
+lcdatabase = SYS(5) + CURDIR() +"\Dados\dbsgc.dbc"
 OPEN DATABASE (lcdatabase)
 
-*!*	*-- Conectando com o banco
-*!*	*!* ODBC Driver for MS Access
-
-*!*	lcConnString="Driver={Microsoft Access Driver (*.mdb)};"+;
-*!*	                         "Dbq="+gcdatabase+";Uid=Admin;Pwd=;"
-*!*	gnConexao = SQLStringConnect(lcConnString)
-
-*!*	IF gnConexao < 0
-*!*	   MESSAGEBOX("Erro na Conexao com o Banco")
-*!*	   RELEASE ALL
-*!*	endif   
-
-*!* Using a Workgroup (System database)
-*!*	Conn.Open "Driver={Microsoft Access Driver (*.mdb)};" & _
-*!*	"Dbq=\\path\\mydb.mdb;SystemDB=\\somepath\\mydb.mdw;", "admin",""
-
-*!*	ODBC Driver for MS Excel
-*!*	lcConnString = "Driver={Microsoft Excel Driver (*.xls)};DriverId=790;" + "Dbq=\\somepath\\Sheet1.xls;DefaultDir=\\somepath;"
-
-*!*	ODBC Driver for MySQL (MyODBC)
-*!*	lcConnString ="Driver={mySQL};Server=MyServerName;Option=16834;Database=mydb;"
-
-*!*	ODBC Driver for Oracle
-*!*	lcConnString ="Driver={Microsoft ODBC for Oracle};Server=OracleServer.world;" + "Uid=myUsername;Pwd=myPassword;"
-
-*!*	ODBC Driver for Paradox
-*!*	lcConnString = "Driver={Microsoft Paradox Driver (*.db)};DriverID=538;Fil=Paradox 5.X;" + ;
-*!*	"DefaultDir=c:\\dbpath\\;Dbq=c:\\dbpath\\;CollatingSequence=ASCII;"
-
-*!*	ODBC Driver for SQL Server
-*!*	lcConnString = "Driver={SQL Server};Server=MyServerName;Database=myDatabaseName;" + "Uid=myUsername;Pwd=myPassword 
-
-**--->> Verifica se existem atualizacoes nas tabelas
-
-*--> Abrimos o arquivo de Parametros 
-*instrucaoSQL = "select * from tab_loja" 
+SET DATABASE TO (lcdatabase)
 
 select * from tab_loja INTO CURSOR curLoja 
 
-*sqlexec(gnConexao,instrucaoSQL,"curLoja") 
-*sqldisconnect(gnConexao) 
+*!*	sqlexec(gnConexao,instrucaoSQL,"curLoja") 
+*!*	sqldisconnect(gnConexao) 
 
 gEmpresa = curLoja.Nome
 *gImpresso = cadLoja.impresso

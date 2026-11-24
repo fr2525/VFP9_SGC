@@ -19,41 +19,41 @@ lnDb = 0
 lcErro = ""
 
 * 2. Abre ou cria o banco de dados
-IF sqlite3_open(STRCONV("dbsgc.db", 9), @lnDb) <> SQLITE_OK
+IF sqlite3_open(STRCONV("dbsgc.db", 9), @lnDb) <> 0
     MESSAGEBOX("Erro ao abrir o banco: " + sqlite3_errmsg(lnDb))
     RETURN
 ENDIF
 
-SET PROCEDURE TO funcoes.prg
-criaBanco()
-*
-* 3. Cria tabela e insere dados (comandos sem retorno de linhas)
-lcSql = "CREATE TABLE IF NOT EXISTS clientes (id INTEGER PRIMARY KEY, nome TEXT);" + ;
-        "INSERT INTO clientes (nome) VALUES ('João Silva');"
+*!*		SET PROCEDURE TO funcoes.prg
+*!*		criaBanco()
+*!*		*
+*!*		* 3. Cria tabela e insere dados (comandos sem retorno de linhas)
+*!*		lcSql = "CREATE TABLE IF NOT EXISTS clientes (id INTEGER PRIMARY KEY, nome TEXT);" + ;
+*!*		    "INSERT INTO clientes (nome) VALUES ('João Silva');"
 
-IF sqlite3_exec(lnDb, STRCONV(lcSql, 9), 0, 0, @lcErro) <> SQLITE_OK
-    MESSAGEBOX("Erro SQL: " + sqlite3_errmsg(lnDb))
-ENDIF
+*!*		IF sqlite3_exec(lnDb, STRCONV(lcSql, 9), 0, 0, @lcErro) <> SQLITE_OK
+*!*		MESSAGEBOX("Erro SQL: " + sqlite3_errmsg(lnDb))
+*!*		ENDIF
 
-* 4. Consulta dados (SELECT) e joga para um cursor VFP
-CREATE CURSOR curClientes (id I, nome C(50))
+*!*		* 4. Consulta dados (SELECT) e joga para um cursor VFP
+*!*		CREATE CURSOR curClientes (id I, nome C(50))
 
-lnStmt = 0
-lcSql = "SELECT id, nome FROM clientes"
+*!*		lnStmt = 0
+*!*		lcSql = "SELECT id, nome FROM clientes"
 
-IF sqlite3_prepare_v2(lnDb, STRCONV(lcSql, 9), -1, @lnStmt, 0) = SQLITE_OK
-    DO WHILE sqlite3_step(lnStmt) = SQLITE_ROW
-        * Índices das colunas no SQLite começam em 0
-        lnId   = sqlite3_column_int(lnStmt, 0)
-        lcNome = STRCONV(sqlite3_column_text(lnStmt, 1), 11)
-        
-        INSERT INTO curClientes (id, nome) VALUES (lnId, lcNome)
-    ENDDO
-    sqlite3_finalize(lnStmt)
-ENDIF
+*!*		IF sqlite3_prepare_v2(lnDb, STRCONV(lcSql, 9), -1, @lnStmt, 0) = SQLITE_OK
+*!*		DO WHILE sqlite3_step(lnStmt) = SQLITE_ROW
+*!*		    * Índices das colunas no SQLite começam em 0
+*!*		    lnId   = sqlite3_column_int(lnStmt, 0)
+*!*		    lcNome = STRCONV(sqlite3_column_text(lnStmt, 1), 11)
+*!*		    
+*!*		    INSERT INTO curClientes (id, nome) VALUES (lnId, lcNome)
+*!*		ENDDO
+*!*		sqlite3_finalize(lnStmt)
+*!*		ENDIF
 
-* 5. Fecha a conexão
-sqlite3_close(lnDb)
+*!*		* 5. Fecha a conexão
+*!*		sqlite3_close(lnDb)
 
-SELECT curClientes
+*!*		SELECT curClientes
 BROWSE

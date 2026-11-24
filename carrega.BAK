@@ -45,7 +45,7 @@ lcpath = lcPath + '\aplics\vfp9\sgc\prgs;' + lcDrive + '\aplics\vfp9\sgc\rpts'
 SET DEFAULT TO  "C:\aplics\vfp9\sgc"
 SET PATH to &lcpath
 
-gcConnString = "Provider=vfpoledb;Data Source=" + SYS(5) + CURDIR()+ "\dados\dbsgc.dbc;Collating Sequence=machine;"
+gcConnString = "Provider=vfpoledb;Data Source=" + SYS(5) + CURDIR()+ "dados\dbsgc.dbc;Collating Sequence=machine;"
 
 *!*	SET CLASSLIB TO reposito ADDITIVE
 
@@ -56,12 +56,12 @@ gcConnString = "Provider=vfpoledb;Data Source=" + SYS(5) + CURDIR()+ "\dados\dbs
 *{ Abertura da base de dados }*
 
 *lcdatabase = goconfig.pdatabasepath + 'Dbsgc.dbc'
-
+lcdatabase =  SYS(5) + CURDIR()+ "dados\dbsgc.dbc;Collating Sequence=machine;"
 *!*	lcdatabase = SYS(5) + SYS(2003) +"\Dados\" +  'dbsgc.dbc'
 *!*	*SET DEFA TO &goconfig.pdatabasepath
 *!*	*OPEN DATABASE Dbsgl.mdb SHARED 
-*!*	OPEN DATABASE (lcdatabase)
-*!*	*SET DATABASE TO (lcdatabase)
+OPEN DATABASE (lcdatabase)
+SET DATABASE TO (lcdatabase)
 
 SET DATE BRITI
 SET CENTURY ON
